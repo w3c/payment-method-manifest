@@ -306,17 +306,9 @@ contents of the corresponding manifest.
          1. If |manifestResponse|'s [=response/status=] is not an [=ok status=], then abort these
             steps.
          1. If |manifestBody| is null or failure, then abort these steps.
-         1. [=map/Set=] |manifestsMap|[|identifierURL|] to (|response|'s [=response/URL=],
+         1. [=map/Set=] |manifestsMap|[|identifierURL|] to (|manifestResponse|'s [=response/URL=],
             |manifestBody|).
 
-     and with <i>[=fetch/processResponseConsumeBody=]</i> set to the following steps given
-     |identifierResponse| and |identifierBody|:
-      1. If |manifestURLString| is not null, then abort these steps.
-      1. If |identifierResponse|'s [=response/status=] is not an [=ok status=], then abort these
-        steps.
-      1. If |identifierBody| is null or failure, then abort these steps.
-      1. [=map/Set=] |manifestsMap|[|identifierURL|] to (|identifierResponse|'s [=response/URL=],
-         |identifierBody|).
 1. Once all ongoing [=fetch=] algorithms initiated by the above steps are complete, including the
    specified <i>[=fetch/processResponse=]</i> and <i>[=fetch/processResponseConsumeBody=]</i> steps,
    asynchronously complete this algorithm with |manifestsMap|.
